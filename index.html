@@ -180,7 +180,7 @@ const tg = window.Telegram && window.Telegram.WebApp;
 const Q = new URLSearchParams(location.search);
 const LANG = ["uz","ru","en"].includes(Q.get("l")) ? Q.get("l")
   : ({ru:"ru",uk:"ru",be:"ru",kk:"ru",en:"en"}[(tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code || "").slice(0,2)] || "uz");
-const ALLF = ["reset","product","stores","me","master","faq"];
+const ALLF = ["reset","product","stores","me","master","faq"];      // «points» faqat URL'da berilsa
 const FEAT = new Set(Q.get("f") != null ? Q.get("f").split(",").filter(Boolean) : ALLF);
 const FROM_KB = Q.get("k") === "1";
 const VER = Q.get("v") || Date.now();
@@ -196,7 +196,11 @@ const TX = {
       specs:"Xarakteristikalar", feats:"Imkoniyatlar", map:"🗺 Xaritada", call:"📞 Qo'ng'iroq", write:"✈️ Yozish",
       supplier:"Rasmiy yetkazib beruvchi", updated:"Ma'lumot yangilangan", empty:"Hozircha ro'yxat bo'sh",
       sent:"Botga o'tilmoqda...", locked:"Bu bo'lim siz uchun yopiq", load:"Yuklanmoqda...", err:"Ma'lumot yuklanmadi. Internetni tekshiring.", retry:"Qayta urinish", other:"Boshqa", news:"YANGILIK", mainStores:"Asosiy manzillar", main:"ASOSIY",
-      order:"🛒 Buyurtma berish", faq:"Savol-javob", faqS:"Ko'p so'raladigan savollar", pdf:"📄 PDF javobni ochish", faqEmpty:"Savol-javoblar tez orada qo'shiladi"},
+      order:"🛒 Buyurtma berish", faq:"Savol-javob", faqS:"Ko'p so'raladigan savollar", pdf:"📄 PDF javobni ochish", faqEmpty:"Savol-javoblar tez orada qo'shiladi",
+      pts:"Ball yig'ish", ptsS:"Stikerni skanerlang — ball oling", ptsHow:"O'rnatgan kamerangiz stikerini suratga oling yoki galereyadan tanlang. Rasmda <b>Model</b>, <b>S/N</b> va <b>P/N</b> aniq ko'rinsin.",
+      ptsCam:"Suratga olish", ptsGal:"Galereyadan", ptsOnce:"Har bir seriya raqami (S/N) faqat bir marta hisoblanadi", ptsRead:"Stiker o'qilmoqda",
+      ptsNoSn:"Seriya raqami (S/N) o'qilmadi. Stikerni yaqinroqdan, yorug' joyda suratga oling.", ptsNoModel:"Model aniqlanmadi («{t}»). Qayta suratga oling yoki rasmni botga yuboring.",
+      ptsToBot:"📷 Rasmni botga yuborish", ptsBall:"Ball", ptsSend:"Ballni olish", ptsCheck:"Bot seriya raqamini tekshiradi: avval yuborilgan bo'lsa, ball berilmaydi.", ptsFail:"Rasmni o'qib bo'lmadi. Rasmni botga yuboring — u yerda qayta o'qiladi."},
   ru:{hi:"Здравствуйте", hero:"Поддержка камер TP-Link VIGI, товары и цены — в одном месте.",
       home:"Главная", prod:"Товары", stores:"Адреса", masters:"Мастера",
       reset:"Сброс камеры", resetS:"Отправьте фото QR-кода — специалист ответит",
@@ -207,7 +211,11 @@ const TX = {
       specs:"Характеристики", feats:"Особенности", map:"🗺 На карте", call:"📞 Позвонить", write:"✈️ Написать",
       supplier:"Официальный поставщик", updated:"Данные обновлены", empty:"Список пока пуст",
       sent:"Переход в бот...", locked:"Этот раздел для вас недоступен", load:"Загрузка...", err:"Не удалось загрузить данные. Проверьте интернет.", retry:"Повторить", other:"Другое", news:"НОВОСТЬ", mainStores:"Основные адреса", main:"ОСНОВНОЙ",
-      order:"🛒 Заказать", faq:"Вопросы", faqS:"Частые вопросы", pdf:"📄 Открыть PDF-ответ", faqEmpty:"Вопросы и ответы скоро появятся"},
+      order:"🛒 Заказать", faq:"Вопросы", faqS:"Частые вопросы", pdf:"📄 Открыть PDF-ответ", faqEmpty:"Вопросы и ответы скоро появятся",
+      pts:"Сбор баллов", ptsS:"Сканируйте наклейку — получите баллы", ptsHow:"Сфотографируйте наклейку установленной камеры или выберите фото из галереи. На фото должны быть чётко видны <b>Model</b>, <b>S/N</b> и <b>P/N</b>.",
+      ptsCam:"Сфотографировать", ptsGal:"Из галереи", ptsOnce:"Каждый серийный номер (S/N) засчитывается только один раз", ptsRead:"Читаю наклейку",
+      ptsNoSn:"Серийный номер (S/N) не прочитан. Сфотографируйте ближе, при хорошем свете.", ptsNoModel:"Модель не определена («{t}»). Сфотографируйте снова или отправьте фото боту.",
+      ptsToBot:"📷 Отправить фото боту", ptsBall:"Баллы", ptsSend:"Получить баллы", ptsCheck:"Бот проверит серийный номер: если он уже отправлялся, баллы не начисляются.", ptsFail:"Не удалось прочитать фото. Отправьте его боту — там оно будет прочитано заново."},
   en:{hi:"Hello", hero:"TP-Link VIGI camera support, products and prices — all in one place.",
       home:"Home", prod:"Products", stores:"Stores", masters:"Installers",
       reset:"Reset a camera", resetS:"Send a photo of the QR code — a specialist will reply",
@@ -218,7 +226,11 @@ const TX = {
       specs:"Specifications", feats:"Features", map:"🗺 On map", call:"📞 Call", write:"✈️ Message",
       supplier:"Official supplier", updated:"Data updated", empty:"The list is empty for now",
       sent:"Opening the bot...", locked:"This section is not available to you", load:"Loading...", err:"Could not load data. Check your connection.", retry:"Retry", other:"Other", news:"NEWS", mainStores:"Main stores", main:"MAIN",
-      order:"🛒 Order", faq:"FAQ", faqS:"Frequently asked questions", pdf:"📄 Open PDF answer", faqEmpty:"FAQ will be added soon"},
+      order:"🛒 Order", faq:"FAQ", faqS:"Frequently asked questions", pdf:"📄 Open PDF answer", faqEmpty:"FAQ will be added soon",
+      pts:"Collect points", ptsS:"Scan the sticker — get points", ptsHow:"Take a photo of the installed camera's sticker or pick one from the gallery. <b>Model</b>, <b>S/N</b> and <b>P/N</b> must be clearly visible.",
+      ptsCam:"Take photo", ptsGal:"From gallery", ptsOnce:"Each serial number (S/N) counts only once", ptsRead:"Reading the sticker",
+      ptsNoSn:"Serial number (S/N) could not be read. Take a closer, well-lit photo.", ptsNoModel:"Model not recognised (“{t}”). Take another photo or send it to the bot.",
+      ptsToBot:"📷 Send photo to the bot", ptsBall:"Points", ptsSend:"Get points", ptsCheck:"The bot checks the serial number: if it was already sent, no points are given.", ptsFail:"Could not read the photo. Send it to the bot — it will be read again there."},
 }[LANG];
 document.documentElement.lang = LANG;
 
@@ -276,6 +288,7 @@ function render() {
     if (FEAT.has("stores")) tiles.push(tile("🏪", TX.stores, `${D.stores.length} · ${TX.storesS}`, "go('stores')"));
     if (FEAT.has("master")) tiles.push(tile("🛠", TX.masters, TX.mastersS, "go('masters')"));
     if (FEAT.has("faq")) tiles.push(tile("❓", TX.faq, TX.faqS, "go('faq')"));
+    if (FEAT.has("points") && (D.points || []).length) tiles.splice(1, 0, tile("🏆", TX.pts, TX.ptsS, "go('points')"));
     if (FEAT.has("me")) { tiles.push(tile("👤", TX.me, TX.meS, "act('me','me')")); tiles.push(tile("📄", TX.war, TX.warS, "act('war','me')")); }
     const small = tiles.filter(x => !x.includes("tile big")).length;
     if (small % 2) tiles[tiles.length - 1] = tiles[tiles.length - 1].replace('class="tile"', 'class="tile wide"');
@@ -302,6 +315,14 @@ function render() {
     app.innerHTML = `<div class="wrap page on"><div class="head"><h2>${TX.stores}</h2><span class="count">${D.stores.length}</span></div>
       ${main.length ? `<div class="reg" style="color:#ffc94d">⭐ ${TX.mainStores}</div>${main.map(storeCard).join("")}` : ""}
       ${grouped(rest, storeCard)}</div>`;
+  } else if (page === "points") {
+    if (!FEAT.has("points")) { page = "home"; return render(); }
+    app.innerHTML = `<div class="wrap page on"><div class="head"><h2>🏆 ${TX.pts}</h2></div>
+      <div class="card"><div class="newsbody" style="font-size:14px">${TX.ptsHow}</div>
+        <div class="btns"><label class="btn pri" style="cursor:pointer">📷 ${TX.ptsCam}<input type="file" accept="image/*" capture="environment" style="display:none" onchange="scanSticker(this)"></label>
+          <label class="btn" style="cursor:pointer">🖼 ${TX.ptsGal}<input type="file" accept="image/*" style="display:none" onchange="scanSticker(this)"></label></div></div>
+      <div id="ptRes"></div>
+      <div class="foot">${TX.ptsOnce}</div></div>`;
   } else if (page === "faq") {
     const F = D.faq || [];
     app.innerHTML = `<div class="wrap page on"><div class="head"><h2>${TX.faqS}</h2><span class="count">${F.length}</span></div>
@@ -370,6 +391,74 @@ function openProd(id) {
     `<button class="btn" onclick="act('p_${p.id}','product')">${TX.passport}</button>`;
   $("sheet").scrollTop = 0; $("sheet").classList.add("on"); syncBack();
 }
+/* ---------- ball: stikerni telefonda o'qish (shtrix-kod + OCR), keyin botga tasdiqqa ---------- */
+function loadScript(src) { return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok();
+  const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+const normM = s => String(s || "").toLowerCase().replace(/,/g, ".").replace(/[^a-z0-9]/g, "").replace(/l/g, "i").replace(/o/g, "0");
+const baseM = s => String(s || "").replace(/\(\s*un\s*\)/ig, "");
+function matchModel(model, lens) {
+  if (!model) return null;
+  const keys = [normM(model + (lens || "")), normM(model)];
+  for (const k of keys) { const f = (D.points || []).find(p => normM(baseM(p.m)) === k || normM(p.m) === k); if (f) return f; }
+  return null;
+}
+function parseSticker(text, codes) {
+  const lines = text.split(/\n+/).map(s => s.trim()).filter(Boolean); let model = "", lens = "", sn = "", pn = "";
+  const STOP = /\s+(?:S\s*\/\s*N|P\s*\/\s*N|UN\s*\/|\d+(?:[.,]\d+)?\s*mm\b).*$/i;
+  for (const ln of lines) {
+    const m = /mode[l1i]\s*[:;.]?\s*(.+)/i.exec(ln);
+    if (m && !model) { const lm = /(\d+(?:[.,]\d+)?)\s*mm\b/i.exec(m[1]); if (lm) lens = lm[1].replace(",", ".") + "mm"; model = m[1].replace(STOP, "").replace(/[:;]+$/, "").trim(); }
+    const s = /S\s*\/?\s*N\s*[:;.]?\s*([0-9A-Z]{8,16})/i.exec(ln); if (s && !sn) sn = s[1].toUpperCase();
+    const p = /P\s*\/?\s*N\s*[:;.]?\s*(\d{8,12})/i.exec(ln.replace(/(\d)\s+(?=\d)/g, "$1")); if (p && !pn) pn = p[1];
+  }
+  if (!lens) { const lm = /(\d+(?:[.,]\d+)?)\s*mm\b/i.exec(text); if (lm) lens = lm[1].replace(",", ".") + "mm"; }
+  // S/N ilovada FAQAT shtrix-koddan olinadi: OCR 0/O/Q ni adashtirishi mumkin (bot rasmni qayta o'qiydi)
+  const bsn = codes.find(c => /^[0-9A-Z]{10,16}$/.test(c) && /[A-Z]/.test(c)), bpn = codes.find(c => /^\d{8,12}$/.test(c));
+  if (bpn) pn = bpn;
+  return {model, lens, sn: bsn || "", snOcr: sn, pn};
+}
+async function readBarcodes(img, cv) {
+  const out = [], add = v => { v = String(v || "").trim().toUpperCase(); if (v && !out.includes(v)) out.push(v); };
+  try { if ("BarcodeDetector" in window) { const det = new BarcodeDetector({formats: ["code_128", "code_39", "ean_13"]});
+    (await det.detect(img)).forEach(b => add(b.rawValue)); } } catch (e) {}
+  if (out.length < 2) { try { await loadScript("https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js");
+    const reader = new ZXing.BrowserMultiFormatReader();
+    // stikerda 2 ta shtrix-kod bor: rasmni bir-birini qoplovchi bo'laklarga bo'lib, har birida qidiramiz
+    for (const [a, b] of [[0, 1], [0, .5], [.25, .75], [.5, 1], [0, .35], [.3, .65], [.6, 1]]) {
+      const c = document.createElement("canvas"), y = Math.round(cv.height * a), hh = Math.round(cv.height * (b - a));
+      c.width = cv.width; c.height = hh; c.getContext("2d").drawImage(cv, 0, y, cv.width, hh, 0, 0, cv.width, hh);
+      try { const r = await reader.decodeFromImageUrl(c.toDataURL("image/png")); if (r) add(r.getText()); } catch (e) {}
+      if (out.some(v => /[A-Z]/.test(v)) && out.some(v => /^\d+$/.test(v))) break;
+    } } catch (e) {} }
+  return out;
+}
+async function scanSticker(input) {
+  const file = input.files && input.files[0]; input.value = ""; if (!file) return;
+  const box = $("ptRes"), url = URL.createObjectURL(file);
+  const step = t => box.innerHTML = `<div class="card" style="text-align:center"><img src="${url}" style="max-width:100%;max-height:180px;border-radius:12px"><div style="margin-top:12px"><div class="spin" style="width:26px;height:26px;margin-bottom:8px"></div>${t}</div></div>`;
+  step(TX.ptsRead + " (1/2)"); haptic();
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), cv = document.createElement("canvas");
+    cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k); cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    const codes = await readBarcodes(img, cv);
+    step(TX.ptsRead + " (2/2)");
+    await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
+    const r = await Tesseract.recognize(cv, "eng");
+    const st = parseSticker(r.data.text || "", codes), pm = matchModel(st.model, st.lens);
+    const bad = !st.sn ? TX.ptsNoSn : !pm ? TX.ptsNoModel.replace("{t}", h((st.model + " " + st.lens).trim() || "—")) : "";
+    box.innerHTML = `<div class="card"><img src="${url}" style="width:100%;max-height:180px;object-fit:contain;border-radius:12px;background:#fff">
+      ${bad ? `<div class="note" style="color:var(--warn);font-size:14px;margin-top:12px">⚠️ ${bad}</div>
+        <div class="btns"><button class="btn pri" onclick="act('pts','points')">${TX.ptsToBot}</button></div>`
+      : `<div class="specs" style="margin-top:12px"><div><span>Model</span><b>${h(pm.m)}</b></div><div><span>S/N</span><b>${h(st.sn)}</b></div>
+          ${st.pn ? `<div><span>P/N</span><b>${h(st.pn)}</b></div>` : ""}<div><span>${TX.ptsBall}</span><b style="color:var(--ok)">+${pm.p}</b></div></div>
+        <div class="btns"><button class="btn pri" onclick="act('pt_${st.sn}_${pm.id}','points')">✅ ${TX.ptsSend}</button></div>
+        <div class="note">${TX.ptsCheck}</div>`}</div>`;
+  } catch (e) {
+    box.innerHTML = `<div class="card"><div class="note" style="color:var(--warn)">⚠️ ${TX.ptsFail}</div><div class="btns"><button class="btn pri" onclick="act('pts','points')">${TX.ptsToBot}</button></div></div>`;
+  }
+}
+
 function toggleQa(id) { haptic(); const el = $("qa" + id); el.classList.toggle("open"); }
 function openPdf(rel) { openUrl(new URL(rel, location.href).href); }
 function closeSheet() { $("sheet").classList.remove("on"); $("bar").style.display = ""; syncBack(); }
